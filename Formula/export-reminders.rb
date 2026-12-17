@@ -1,20 +1,16 @@
 class ExportReminders < Formula
   desc "Fast macOS CLI to export completed Reminders for a given date to clipboard"
   homepage "https://github.com/shicdev/export-reminders"
-  url "https://github.com/shicdev/export-reminders.git", tag: "v0.1.0", using: :git
+  version "0.1.0"
 
-  depends_on :macos
+  on_macos do
+    on_arm do
+      url "https://github.com/shicdev/export-reminders/releases/download/v0.1.0/export-reminders-v0.1.0-aarch64-apple-darwin.tar.gz"
+      sha256 "99f707c2616ce5c6bf27b4b716c924e242367f9331185db21b0b063357a8c59b"
+    end
+  end
 
   def install
-    system "swiftc", "-O",
-           "-framework", "EventKit",
-           "-framework", "AppKit",
-           "-Xlinker", "-sectcreate",
-           "-Xlinker", "__TEXT",
-           "-Xlinker", "__info_plist",
-           "-Xlinker", "src/Info.plist",
-           "src/main.swift", "-o", "export-reminders"
-    system "codesign", "--force", "--sign", "-", "export-reminders"
     bin.install "export-reminders"
   end
 
