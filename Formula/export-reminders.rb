@@ -1,12 +1,12 @@
 class ExportReminders < Formula
-  desc "Fast macOS CLI to export completed Reminders for a given date to clipboard"
+  desc "Fast macOS CLI to export completed Reminders for a given date to stdout"
   homepage "https://github.com/shicdev/export-reminders"
-  version "0.1.0"
+  version "0.2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/shicdev/export-reminders/releases/download/v0.1.0/export-reminders-v0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "99f707c2616ce5c6bf27b4b716c924e242367f9331185db21b0b063357a8c59b"
+      url "https://github.com/shicdev/export-reminders/releases/download/v0.2.0/export-reminders-v0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "904b59ee614f5c5aeea5376444c7bf042e15136bdc132a16e6d5d74df3479f0f"
     end
   end
 
